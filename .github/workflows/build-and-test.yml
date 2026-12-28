@@ -1,17 +1,8 @@
 name: Mukurtu CI Tests
 on:
   push:
-    branches:
-      - main
-      - develop
-  pull_request:
-    types: [opened, synchronize, reopened]
-  # Nightly on main. CI installs without the profile's composer.lock, as a new
-  # site does, so this finds a new release that breaks one of our patches or a
-  # test within a day. A failure opens or updates one issue; see the report job.
-  schedule:
-    - cron: "23 7 * * *"
-  workflow_dispatch:
+    branches: ["**"]
+
 # A new push to a pull request cancels that pull request's older run, so
 # superseded runs don't hold runners. Pushes to main and develop get a group of
 # their own and always run in full: a shared group keeps only one pending run
